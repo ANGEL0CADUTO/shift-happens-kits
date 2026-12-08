@@ -1,0 +1,132 @@
+# Ep07 · Round 4 (Creative/Organic Prop) — Imperial Royal Crown in Sculta-Pipe (best-effort CAD)
+# Same scale as r4_blender.py: base radius ~0.70 m, total height ~1.17 m, centered in XY, resting on Z=0.
+# Export with --scene to include all parts and glTF 2.0 PBR materials.
+
+# 1. Upward-flared circular band (watertight closed revolve, zero booleans)
+circlet = revolve(
+  [(0.665, 0.00), (0.700, 0.00), (0.720, 0.17), (0.742, 0.34), (0.706, 0.34), (0.684, 0.17), (0.665, 0.00)],
+  segs=64
+)
+  | smooth(45)
+  | mat("satin_gold", color=(0.88, 0.65, 0.22), metallic=0.95, roughness=0.28)
+
+# 2. Turned bottom and top rims + double row of gold beads (granulation)
+rim_bot = torus(0.704, 0.024, segs=64, at=(0, 0, 0.024))
+  | smooth(60)
+  | mat("polished_gold", color=(0.96, 0.76, 0.32), metallic=0.98, roughness=0.14)
+
+rim_top = torus(0.742, 0.020, segs=64, at=(0, 0, 0.335))
+  | smooth(60)
+  | mat("polished_gold", color=(0.96, 0.76, 0.32), metallic=0.98, roughness=0.14)
+
+beads_bot = sphere(0.015, segs=12, at=(0, 0, 0.068))
+  | radial(48, r=0.715, axis=z, union=false)
+  | smooth(45)
+  | mat("polished_gold", color=(0.96, 0.76, 0.32), metallic=0.98, roughness=0.14)
+
+beads_top = sphere(0.014, segs=12, at=(0, 0, 0.295))
+  | radial(48, r=0.745, axis=z, union=false)
+  | smooth(45)
+  | mat("polished_gold", color=(0.96, 0.76, 0.32), metallic=0.98, roughness=0.14)
+
+# 3. Eight flared gothic points (multi-section loft) + top spheres and fleuron finials
+crests = loft([
+  (0.33, [(0.708, -0.145), (0.742, -0.145), (0.742, 0.145), (0.708, 0.145)]),
+  (0.45, [(0.724, -0.108), (0.758, -0.108), (0.758, 0.108), (0.724, 0.108)]),
+  (0.58, [(0.744, -0.070), (0.776, -0.070), (0.776, 0.070), (0.744, 0.070)]),
+  (0.69, [(0.764, -0.034), (0.794, -0.034), (0.794, 0.034), (0.764, 0.034)]),
+  (0.75, [(0.774, -0.014), (0.800, -0.014), (0.800, 0.014), (0.774, 0.014)])
+])
+  | radial(8, axis=z, union=false)
+  | smooth(35)
+  | mat("satin_gold", color=(0.88, 0.65, 0.22), metallic=0.95, roughness=0.26)
+
+finials = sphere(0.042, segs=20, at=(0.788, 0, 0.775))
+  | radial(8, axis=z, union=false)
+  | smooth(60)
+  | mat("polished_gold", color=(0.96, 0.76, 0.32), metallic=0.98, roughness=0.14)
+
+finial_tips = cone(0.030, 0.004, 0.068, segs=20, at=(0.788, 0, 0.838))
+  | radial(8, axis=z, union=false)
+  | smooth(45)
+  | mat("polished_gold", color=(0.96, 0.76, 0.32), metallic=0.98, roughness=0.14)
+
+# 4. Gold bezels + 8 main faceted gems (4 rubies + 4 alternating sapphires) + 8 upper gems + pearls
+_gem_big = revolve([(0.0, 0.0), (0.066, 0.0), (0.060, 0.022), (0.040, 0.044), (0.0, 0.046)], segs=8) | flat()
+_gem_sm  = revolve([(0.0, 0.0), (0.038, 0.0), (0.034, 0.014), (0.022, 0.028), (0.0, 0.030)], segs=8) | flat()
+
+bezels = torus(0.072, 0.015, segs=24, rot=(0, 96, 0), at=(0.734, 0, 0.175))
+  | radial(8, axis=z, union=false)
+  | smooth(45)
+  | mat("polished_gold", color=(0.96, 0.76, 0.32), metallic=0.98, roughness=0.14)
+
+rubies = _gem_big
+  | rot(0, 96, 0)
+  | move(0.730, 0, 0.175)
+  | radial(4, axis=z, union=false)
+  | mat("ruby", color=(0.87, 0.06, 0.16), metallic=0.12, roughness=0.05, transmission=0.72, ior=1.77)
+
+sapphires = _gem_big
+  | rot(0, 96, 0)
+  | move(0.730, 0, 0.175)
+  | rot(0, 0, 45)
+  | radial(4, axis=z, union=false)
+  | mat("sapphire", color=(0.09, 0.27, 0.92), metallic=0.12, roughness=0.05, transmission=0.72, ior=1.77)
+
+upper_rubies = _gem_sm
+  | rot(0, 98, 0)
+  | move(0.765, 0, 0.49)
+  | rot(0, 0, 45)
+  | radial(4, axis=z, union=false)
+  | mat("ruby", color=(0.87, 0.06, 0.16), metallic=0.12, roughness=0.05, transmission=0.72, ior=1.77)
+
+upper_sapphires = _gem_sm
+  | rot(0, 98, 0)
+  | move(0.765, 0, 0.49)
+  | radial(4, axis=z, union=false)
+  | mat("sapphire", color=(0.09, 0.27, 0.92), metallic=0.12, roughness=0.05, transmission=0.72, ior=1.77)
+
+pearls_band = sphere(0.036, segs=18, at=(0.736, 0, 0.175))
+  | rot(0, 0, 22.5)
+  | radial(8, axis=z, union=false)
+  | smooth(60)
+  | mat("ivory_pearl", color=(0.96, 0.93, 0.88), metallic=0.05, roughness=0.16)
+
+pearls_crest = sphere(0.025, segs=16, at=(0.780, 0, 0.61))
+  | radial(8, axis=z, union=false)
+  | smooth(60)
+  | mat("ivory_pearl", color=(0.96, 0.93, 0.88), metallic=0.05, roughness=0.16)
+
+# 5. Four crossed imperial arches + arch pearls + orb and cross at the top (z = 0.92 .. 1.17)
+arches = arc_tube(center=(0, 0, 0.34), rx=0.735, rz=0.565, start=3, end=82, r=0.026, segs=32)
+  | radial(4, axis=z, union=false)
+  | smooth(45)
+  | mat("polished_gold", color=(0.96, 0.76, 0.32), metallic=0.98, roughness=0.14)
+
+arch_pearls = sphere(0.020, segs=14, at=[(0.755 * cos((14 + 12 * i) * pi / 180), 0.0, 0.34 + 0.585 * sin((14 + 12 * i) * pi / 180)) for i in range(6)])
+  | radial(4, axis=z, union=false)
+  | smooth(60)
+  | mat("ivory_pearl", color=(0.96, 0.93, 0.88), metallic=0.05, roughness=0.16)
+
+monde_orb = sphere(0.095, segs=32, at=(0, 0, 0.92))
+  | smooth(60)
+  | mat("polished_gold", color=(0.96, 0.76, 0.32), metallic=0.98, roughness=0.14)
+
+monde_band = torus(0.096, 0.012, segs=32, at=(0, 0, 0.92))
+  | smooth(60)
+  | mat("satin_gold", color=(0.88, 0.65, 0.22), metallic=0.95, roughness=0.24)
+
+_cross_v = box(0.042, 0.028, 0.165, z0=1.005) | bevel(all, 0.005, segs=1)
+_cross_h = box(0.125, 0.024, 0.040, at=(0, 0, 1.105)) | bevel(all, 0.005, segs=1)
+royal_cross = _cross_v
+  | add(_cross_h)
+  | smooth(35)
+  | mat("polished_gold", color=(0.96, 0.76, 0.32), metallic=0.98, roughness=0.14)
+
+# 6. Inner crimson velvet cap (smooth revolve — Sculta has no procedural draping or sheen)
+velvet_cap = revolve(
+  [(0.0, 0.31), (0.672, 0.31), (0.668, 0.36), (0.635, 0.44), (0.555, 0.53), (0.415, 0.60), (0.215, 0.64), (0.0, 0.65)],
+  segs=64
+)
+  | smooth(60)
+  | mat("crimson_velvet", color=(0.35, 0.02, 0.06), metallic=0.0, roughness=0.90)

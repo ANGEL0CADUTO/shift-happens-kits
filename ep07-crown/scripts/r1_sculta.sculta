@@ -1,0 +1,35 @@
+# Ep07 · Round 1 (Precision CAD) — CNC aerospace flange with boolean holes and keyway
+# Units: meters (1.60 m outer diameter studio scale, centered in XY, resting on Z=0)
+# Target geometry: disk R=0.80 h=0.18 + hub R=0.44 h_tot=0.34 + central bore R=0.22
+#   + keyway (+X, 0.05 protrusion beyond bore x 0.08 width) + hub counterbore R=0.30 depth 0.05
+#   + 8 through bolt holes on PCD R=0.62 (r=0.065) with top counterbores (r=0.105, depth 0.045)
+# Expected result: 1 watertight solid (WT=ok, NM=0, B=0), genus g=9 (1 central bore + 8 bolt holes)
+
+_pcd = 0.62
+_bolt_pts = [(_pcd * cos(2 * pi * i / 8), _pcd * sin(2 * pi * i / 8), 0.09) for i in range(8)]
+_cb_pts   = [(_pcd * cos(2 * pi * i / 8), _pcd * sin(2 * pi * i / 8), 0.1675) for i in range(8)]
+
+# Central hub embedded from z0=0.04 (avoids coplanar faces on the bottom z=0) up to z=0.34
+_hub = cyl(0.44, 0.30, segs=64, z0=0.04)
+  | bevel(top_rim, 0.018, segs=3)
+
+# Top counterbore on the hub: R=0.30, z = 0.29 .. 0.37 (extends past 0.34 for a clean cut, 0.03 margin over keyway)
+_hub_cb = cyl(0.30, 0.08, segs=64, z0=0.29)
+
+# Axial keyway on the +X side of the central bore (protrudes 0.05 past R=0.22 -> x=0.16..0.27, no tangency with R=0.30)
+_keyway = box(0.11, 0.08, 0.42, at=(0.215, 0.0, 0.17))
+
+flange = cyl(0.80, 0.18, segs=64, z0=0.0)
+  | bevel(top_rim, 0.018, segs=3)
+  | bevel(bottom_rim, 0.012, segs=2)
+  | add(_hub)
+  | cut(cyl(0.22, 0.44, segs=64, at=(0.0, 0.0, 0.17)))
+  | cut(_keyway)
+  | cut(_hub_cb)
+  | cut(cyl(0.065, 0.26, segs=32), at=_bolt_pts)
+  | cut(cyl(0.105, 0.065, segs=32), at=_cb_pts)
+  | smooth(35)
+  | mat("cnc_titanium", color=(0.56, 0.68, 0.84), metallic=0.92, roughness=0.22)
+
+section(flange, 0.09)
+features(flange)

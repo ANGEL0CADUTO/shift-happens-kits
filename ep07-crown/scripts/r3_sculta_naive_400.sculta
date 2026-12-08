@@ -1,0 +1,6 @@
+# Ep07 · Round 3 Sub-test Issue #193 — Single cutter from 20x20 nested arrays (triggers --strict rollback)
+_h = cyl(0.025800, 0.20, segs=16) | move(-0.817000, -0.817000, 0.03) | array(20, (0.086000, 0, 0)) | array(20, (0, 0.086000, 0))
+panel = box(2.00, 2.00, 0.06, z0=0.0)
+  | bevel(vertical, 0.04, segs=3)
+  | cut(_h)
+  | mat("brushed_copper_gold", color=(0.86, 0.64, 0.34), metallic=0.93, roughness=0.22)

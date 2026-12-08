@@ -1,0 +1,74 @@
+# Ep07 · Round 2 (Multi-Part Assembly) — Collision-free 4-part mechanical gearbox
+# Exported parts (--scene):
+#   1. housing     — slate-blue anodized CNC aluminum base with 4 mounting holes and 2 bearing seats
+#   2. drive_gear  — 16-tooth drive gear (m=0.04) + integrated shaft in brushed brass/gold
+#   3. driven_gear — 20-tooth driven gear (m=0.04, rotated 9° in phase) + shaft in satin copper
+#   4. bridge_cap  — open-arch upper bearing bridge in polished chrome
+# Positive mechanical clearance guaranteed on all 6 part pairs (>0.002 m, zero interpenetrations).
+
+_x1 = -0.363
+_x2 = 0.363
+_mount_pts = [(-0.88, -0.42, 0.07), (-0.88, 0.42, 0.07), (0.88, -0.42, 0.07), (0.88, 0.42, 0.07)]
+
+# 1. Base / housing (z = 0.00 .. 0.14) + 2 bearing collars (z = 0.14 .. 0.22), bores r=0.105
+_collar1 = cyl(0.20, 0.14, segs=48, at=(_x1, 0.0, 0.15)) | bevel(top_rim, 0.012, segs=2)
+_collar2 = cyl(0.20, 0.14, segs=48, at=(_x2, 0.0, 0.15)) | bevel(top_rim, 0.012, segs=2)
+
+housing = box(2.04, 1.12, 0.14, z0=0.0)
+  | bevel(vertical, 0.08, segs=4)
+  | add(_collar1)
+  | add(_collar2)
+  | cut(cyl(0.105, 0.32, segs=48), at=[(_x1, 0.0, 0.12), (_x2, 0.0, 0.12)])
+  | cut(cyl(0.055, 0.24, segs=24), at=_mount_pts)
+  | smooth(35)
+  | mat("anodized_cobalt", color=(0.18, 0.26, 0.44), metallic=0.84, roughness=0.26)
+
+# 2. 16-tooth drive gear + shaft (r_shaft=0.098 < r_bore=0.105 -> 0.007 radial clearance)
+#    Gear z = 0.24 .. 0.46 (0.02 clearance above collar z=0.22 and 0.02 below bridge z=0.48)
+_g1 = gear(16, module=0.04, h=0.22, bore=0.0, at=(_x1, 0.0, 0.0), z0=0.24)
+_s1 = cyl(0.098, 0.60, segs=48, at=(_x1, 0.0, 0.0), z0=0.02)
+  | bevel(top_rim, 0.012, segs=2)
+_s1_hub = cyl(0.16, 0.25, segs=48, at=(_x1, 0.0, 0.0), z0=0.225)
+drive_gear = _g1
+  | add(_s1_hub)
+  | add(_s1)
+  | cut(cyl(0.042, 0.70, segs=32, at=(_x1, 0.0, 0.32)))
+  | smooth(35)
+  | mat("brushed_brass", color=(0.91, 0.69, 0.26), metallic=0.95, roughness=0.20)
+
+# 3. 20-tooth driven gear (center distance 0.726 = 0.720 + 0.006 backlash, rot 180/20 = 9°)
+_g2 = gear(20, module=0.04, h=0.22, bore=0.0, rot=(0, 0, 9), at=(_x2, 0.0, 0.0), z0=0.24)
+_s2 = cyl(0.098, 0.56, segs=48, at=(_x2, 0.0, 0.0), z0=0.02)
+  | bevel(top_rim, 0.012, segs=2)
+_s2_hub = cyl(0.17, 0.25, segs=48, at=(_x2, 0.0, 0.0), z0=0.225)
+driven_gear = _g2
+  | add(_s2_hub)
+  | add(_s2)
+  | cut(cyl(0.042, 0.66, segs=32, at=(_x2, 0.0, 0.30)))
+  | smooth(35)
+  | mat("satin_copper", color=(0.85, 0.46, 0.25), metallic=0.92, roughness=0.22)
+
+# 4. Upper bearing bridge (legs at x=±0.90 from z=0.145 -> 0.005 clearance above housing;
+#    offset Y widths 0.40 / 0.30 and boss R=0.17 to avoid coplanar/tangent faces in CSG)
+_beam = box(1.96, 0.40, 0.07, z0=0.48) | bevel(vertical, 0.05, segs=3)
+_leg_l = box(0.12, 0.30, 0.36, at=(-0.90, 0.0, 0.0), z0=0.145)
+_leg_r = box(0.12, 0.30, 0.36, at=(0.90, 0.0, 0.0), z0=0.145)
+_boss1 = cyl(0.17, 0.09, segs=48, at=(_x1, 0.0, 0.0), z0=0.49) | bevel(top_rim, 0.010, segs=2)
+_boss2 = cyl(0.17, 0.09, segs=48, at=(_x2, 0.0, 0.0), z0=0.49) | bevel(top_rim, 0.010, segs=2)
+
+bridge_cap = _beam
+  | add(_leg_l)
+  | add(_leg_r)
+  | add(_boss1)
+  | add(_boss2)
+  | cut(cyl(0.105, 0.20, segs=48), at=[(_x1, 0.0, 0.52), (_x2, 0.0, 0.52)])
+  | smooth(35)
+  | mat("polished_chrome", color=(0.82, 0.85, 0.90), metallic=0.96, roughness=0.14)
+
+# Automatic clearance checks (clearance > 0 across all 6 pairs)
+clearance(housing, drive_gear)
+clearance(housing, driven_gear)
+clearance(drive_gear, driven_gear)
+clearance(bridge_cap, housing)
+clearance(bridge_cap, drive_gear)
+clearance(bridge_cap, driven_gear)
