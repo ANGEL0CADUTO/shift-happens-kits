@@ -1,5 +1,7 @@
 # Ep08 · BANANA kit · Nano Banana 3 vs GPT Image 2.6
 
+Video: [Nano Banana 3 vs GPT Image 2.6: Who Really Wins? (Blind Test)](https://youtu.be/ABRqGRZ-tEI)
+
 Everything behind the blind test: the 6 prompts, every input image, and the pixel tool that measures how much of a photo an AI changed when you asked it to change only one thing.
 
 - [`6_prompts.md`](./6_prompts.md): the exact prompts, one per round.
