@@ -1,0 +1,72 @@
+{
+  "original": "inputs/R6_image1_cafe.png",
+  "original_size": [
+    1024,
+    1280
+  ],
+  "delta_e_metric": "CIE76",
+  "gaussian_sigma_px": 1.5,
+  "threshold": 8.0,
+  "margin_px": 12,
+  "region_connectivity": 8,
+  "steps": [
+    {
+      "step": 1,
+      "edited": "chatgpt_R6.png (model output, resized to 1024x1280)",
+      "input_size": [
+        1024,
+        1280
+      ],
+      "aspect_difference_pct": 0.0,
+      "center_crop_box": null,
+      "alignment": {
+        "status": "applied",
+        "ecc": 0.8323053204020916,
+        "matrix": [
+          [
+            0.9984171986579896,
+            -2.857345316442661e-05,
+            0.8736144169342153
+          ],
+          [
+            0.00032942710095085204,
+            1.000192642211914,
+            -0.2639283181278733
+          ]
+        ]
+      },
+      "inside_px": 659078,
+      "outside_px": 651642,
+      "vs_original": {
+        "outside_changed_pct": 2.3365590308789184,
+        "inside_changed_pct": 62.04576696536677,
+        "outside_changed_px": 15226,
+        "inside_changed_px": 408930,
+        "largest_outside_region": {
+          "area_px": 2321,
+          "bbox": {
+            "x": 778,
+            "y": 428,
+            "w": 89,
+            "h": 73
+          }
+        }
+      },
+      "vs_previous": {
+        "outside_changed_pct": 2.3365590308789184,
+        "inside_changed_pct": 62.04576696536677,
+        "outside_changed_px": 15226,
+        "inside_changed_px": 408930,
+        "largest_outside_region": {
+          "area_px": 2321,
+          "bbox": {
+            "x": 778,
+            "y": 428,
+            "w": 89,
+            "h": 73
+          }
+        }
+      }
+    }
+  ]
+}

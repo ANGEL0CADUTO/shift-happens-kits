@@ -1,0 +1,5 @@
+{"note":"coordinates on inputs/R6_image1_cafe.png 1024x1280, set before the measurement: hoodie/torso + sleeves (hands included because they sit on the garment) + the reflection area in the window",
+ "steps":{"1":[
+  {"type":"poly","points":[[140,560],[300,515],[480,560],[700,495],[885,515],[965,650],[965,1280],[690,1280],[600,1135],[125,1135],[135,640]]},
+  {"type":"rect","x":0,"y":300,"w":165,"h":480}
+ ]}}

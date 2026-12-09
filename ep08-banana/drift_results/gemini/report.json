@@ -1,0 +1,72 @@
+{
+  "original": "inputs/R6_image1_cafe.png",
+  "original_size": [
+    1024,
+    1280
+  ],
+  "delta_e_metric": "CIE76",
+  "gaussian_sigma_px": 1.5,
+  "threshold": 8.0,
+  "margin_px": 12,
+  "region_connectivity": 8,
+  "steps": [
+    {
+      "step": 1,
+      "edited": "gemini_R6.png (model output, resized to 1024x1280)",
+      "input_size": [
+        1024,
+        1280
+      ],
+      "aspect_difference_pct": 0.0,
+      "center_crop_box": null,
+      "alignment": {
+        "status": "applied",
+        "ecc": 0.8506044720314963,
+        "matrix": [
+          [
+            0.9999740719795227,
+            0.00012002442963421345,
+            0.06262993487063798
+          ],
+          [
+            -0.00014846138947177678,
+            0.9998639225959779,
+            0.13576078460406277
+          ]
+        ]
+      },
+      "inside_px": 659078,
+      "outside_px": 651642,
+      "vs_original": {
+        "outside_changed_pct": 1.1569235868774572,
+        "inside_changed_pct": 64.66002506531852,
+        "outside_changed_px": 7539,
+        "inside_changed_px": 426160,
+        "largest_outside_region": {
+          "area_px": 2931,
+          "bbox": {
+            "x": 764,
+            "y": 429,
+            "w": 103,
+            "h": 72
+          }
+        }
+      },
+      "vs_previous": {
+        "outside_changed_pct": 1.1569235868774572,
+        "inside_changed_pct": 64.66002506531852,
+        "outside_changed_px": 7539,
+        "inside_changed_px": 426160,
+        "largest_outside_region": {
+          "area_px": 2931,
+          "bbox": {
+            "x": 764,
+            "y": 429,
+            "w": 103,
+            "h": 72
+          }
+        }
+      }
+    }
+  ]
+}
