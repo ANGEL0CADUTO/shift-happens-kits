@@ -1,6 +1,6 @@
 # One page, any shot
 
-The skill from the video. Give it to GPT-6.3 Astra, add your idea in one sentence, and it builds the shot in Blender.
+The skill from [the video](https://youtu.be/WkVoKvD-Po8). Give it to GPT-6.3 Astra, add your idea in one sentence, and it builds the shot in Blender.
 
 **The page: [`one-page.md`](./one-page.md)**
 
